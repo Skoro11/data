@@ -245,5 +245,21 @@ print(f"year_built filter: {before} -> {after} rows "
 df["age"] = df["sale_year"] - df["year_built"]
 df = df.drop(columns=["year_built"])
 
+# --- duplicates ---
+# same coordinates + sold_price + sqft + sale_year occurring more than once
+# is almost certainly the same physical sale scraped twice under different
+# zpids (e.g. inconsistent street-suffix formatting like "48 St" vs "48th
+# St"), not a genuine coincidence - keep only the first occurrence
+print("\n--- duplicates ---")
+dup_cols = ["latitude", "longitude", "sold_price", "sqft", "sale_year"]
+duplicates = df.duplicated(subset=dup_cols).sum()
+print(f"Duplicate listings (same coordinates/price/sqft/sale_year): {duplicates}")
+
+before = len(df)
+df = df.drop_duplicates(subset=dup_cols, keep="first")
+after = len(df)
+print(f"duplicates filter: {before} -> {after} rows "
+      f"({before - after} dropped, {100*(before-after)/before:.2f}%, duplicate listings)")
+
 df.to_csv("final_dataset_clean.csv", index=False)
 print(f"\nWrote {len(df)} rows to final_dataset_clean.csv")
