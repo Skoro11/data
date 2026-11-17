@@ -5,13 +5,13 @@ import pandas as pd
 FEATURES = [
     "sqft", "beds", "baths", "latitude", "longitude", "dist_to_cbd_km",
     "dist_to_subway_km", "dist_to_park_km", "median_income", "pm2_5",
-    "mean_felony", "sale_year", "age",
+    "mean_felony", "age",
 ]
 
 df = pd.read_csv("final_dataset_clean.csv")
 
 X = df[FEATURES].copy()
-X = pd.get_dummies(X.join(df["type"]), columns=["type"], drop_first=True)
+X = pd.get_dummies(X.join(df["type"]), columns=["type"], drop_first=False, dtype=int)
 
 # log-transform the target: sale prices are right-skewed, and training
 # on log(price) stabilizes variance and keeps large errors on expensive

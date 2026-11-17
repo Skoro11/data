@@ -261,5 +261,24 @@ after = len(df)
 print(f"duplicates filter: {before} -> {after} rows "
       f"({before - after} dropped, {100*(before-after)/before:.2f}%, duplicate listings)")
 
+# --- price_per_sqft ---
+# sqft and beds pass their own individual plausibility checks, but a listing
+# can still combine two individually-plausible values into an implausible
+# price per sqft (e.g. a 2-bedroom, 9,887 sqft house selling for $75/sqft) -
+# trimming the 1st-99th percentile catches these without a fixed dollar cutoff
+print("\n--- price_per_sqft ---")
+price_per_sqft = df["sold_price"] / df["sqft"]
+lower_bound = price_per_sqft.quantile(0.01)
+upper_bound = price_per_sqft.quantile(0.99)
+outliers = ((price_per_sqft < lower_bound) | (price_per_sqft > upper_bound)).sum()
+print(f"1st percentile: ${lower_bound:.2f}/sqft, 99th percentile: ${upper_bound:.2f}/sqft")
+print(f"Outliers outside this range: {outliers}")
+
+before = len(df)
+df = df[(price_per_sqft >= lower_bound) & (price_per_sqft <= upper_bound)]
+after = len(df)
+print(f"price_per_sqft filter: {before} -> {after} rows "
+      f"({before - after} dropped, {100*(before-after)/before:.2f}%, price/sqft outside 1st-99th percentile)")
+
 df.to_csv("final_dataset_clean.csv", index=False)
 print(f"\nWrote {len(df)} rows to final_dataset_clean.csv")
