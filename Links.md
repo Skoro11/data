@@ -45,3 +45,24 @@ https://data.cityofnewyork.us/City-Government/2020-Census-Tracts/63ge-mke6/about
 # Link for parks
 
 https://data.cityofnewyork.us/Recreation/Parks-Properties/enfh-gkve/about_data
+
+# Link for property sales data (replaces scraped Zillow data due to Terms of Use)
+
+12.12.2026
+
+NYC Department of Finance Annualized Sales Update — official public sales records, no scraping/ToU issue. Need to join with PLUTO (via BBL) to get latitude/longitude since this dataset only has address/BBL.
+
+https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page
+
+# PLUTO (Primary Land Use Tax Lot Output) - NOT in git (443 MB, over GitHub's 100 MB limit)
+
+12.12.2026
+
+Used for latitude/longitude, resarea, unitsres, numfloors and condo building lookup (condono), joined to sales via BBL.
+
+https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks
+
+How to restore on a new computer:
+1. Open the link -> Export -> CSV
+2. Save it as data/listings/Primary_Land_Use_Tax_Lot_Output_(PLUTO)_20261212.csv (or update the path in dataset.ipynb)
+3. The 12.12.2026 export had European number format, so dataset.ipynb reads it with decimal="," and thousands=".". If a new export uses "." for decimals, remove those two arguments.

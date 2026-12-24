@@ -22,3 +22,6 @@ Thumbs.db
 *.mp4
 *.mov
 *.avi
+
+# PLUTO is 443 MB (GitHub limit is 100 MB) - download link and steps in Links.md
+data/listings/Primary_Land_Use_Tax_Lot_Output_*.csv
