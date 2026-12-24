@@ -1,0 +1,29 @@
+# Python 3.13
+# Install: pip install -r requirements.txt
+
+# --- data ---
+pandas==3.1.1
+numpy==2.5.4
+openpyxl==3.1.5        # read DOF .xlsx files
+
+# --- geo ---
+geopandas==1.2.0
+shapely==2.2.0
+pyproj==3.8.0
+pyogrio==0.13.0
+rasterio==1.5.2        # PM2.5 raster
+
+# --- models ---
+scikit-learn==1.9.1
+scipy==1.18.1
+xgboost==3.4.1
+optuna==5.0.0          # hyperparameter tuning
+shap==0.54.1
+
+# --- plots ---
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# --- notebooks ---
+jupyter==1.1.1
+ipykernel==7.4.0
