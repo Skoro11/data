@@ -36,6 +36,16 @@ Timeframe 01.01.2024 -31.12.2025
 
 https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i/about_data
 
+# Felonies re-export (2025 only, matches sales_2025 sale year)
+
+28.12.2026
+
+Re-exported since sales_2025.csv sales are all from 2025 - re-filtered to LAW_CAT_CD=FELONY, CMPLNT_FR_DT between 2025 Jan 01 and 2026 Dec 31 (columns kept: CMPLNT_FR_DT, LAW_CAT_CD, Longitude, Latitude). Resides in data/feature engineering/crime/NYPD_Complaint_Data_Historic_20261228.csv.
+
+The old 04.10.2026 export was missing a lot of backfilled 2025 complaints due to NYPD reporting lag: 117,982 felonies for 2025 in the old file vs 181,935 in this one. Use this file, not the old one, for the 2025-only crime feature.
+
+https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i/about_data
+
 # Census tracts
 
 04.10.2026
