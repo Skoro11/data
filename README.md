@@ -6,5 +6,4 @@ city_center yes
 crime yes
 listings yes
 median_income yes
-park ----- no
 subway yes

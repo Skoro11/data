@@ -52,10 +52,6 @@ https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i5
 
 https://data.cityofnewyork.us/City-Government/2020-Census-Tracts/63ge-mke6/about_data
 
-# Link for parks
-
-https://data.cityofnewyork.us/Recreation/Parks-Properties/enfh-gkve/about_data
-
 # Link for property sales data (replaces scraped Zillow data due to Terms of Use)
 
 12.12.2026
@@ -76,3 +72,11 @@ How to restore on a new computer:
 1. Open the link -> Export -> CSV
 2. Save it as data/listings/Primary_Land_Use_Tax_Lot_Output_(PLUTO)_20261212.csv (or update the path in dataset.ipynb)
 3. The 12.12.2026 export had European number format, so dataset.ipynb reads it with decimal="," and thousands=".". If a new export uses "." for decimals, remove those two arguments.
+
+# Link for MTA Central Business District geofence (used as the CBD/city center reference point)
+
+29.12.2026
+
+Official MTA geofence polygon for the Manhattan Central Business District, as legally defined by the MTA Reform and Traffic Mobility Act: the area of Manhattan south of and inclusive of 60th Street, excluding the FDR Drive and the West Side Highway/Route 9A. Used instead of a single landmark (e.g. Times Square) as the dist_to_cbd reference point - the polygon's centroid is used instead of picking one landmark. Resides in data/feature engineering/city_center/MTA_Central_Business_District_Geofence__Beginning_June_2024_20261229.geojson.
+
+https://data.ny.gov/Transportation/MTA-Central-Business-District-Geofence-Beginning-J/srxy-5nxn/about_data
